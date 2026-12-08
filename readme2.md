@@ -207,7 +207,8 @@ Assume the CPU paddle is currently at y-coordinate 100.
 | Ball y-coordinate | CPU decision |
 |---:|---|
 | 150 | Move upwards |
-| 120 | Stay still |
+| 120 | Move upwards|
+|110  | 110==110 stay still|
 | 105 | Stay still |
 | 90 | Stay still |
 | 70 | Move downwards |
