@@ -1,0 +1,103 @@
+# classicpongmain.py
+
+## Project Setup
+
+I imported `Screen` from Python's Turtle module, along with the custom `Scoreboard`, `Ball` and `Barrier` classes from their respective modules.
+
+I initialized the game screen using `screen.setup(width=800, height=600)`, set the window title to `"Classic pong game"` and changed the background colour to black.
+
+I then called `screen.tracer(0)` to disable automatic screen updates. This gives me manual control over screen refreshing through `screen.update()` inside the main game loop.
+
+## Creating Game Objects
+
+I created two `Barrier` objects to represent the left and right paddles.
+
+- `left_barrier = Barrier(-380)` positions the left paddle at x-coordinate -380.
+- `right_barrier = Barrier(380)` positions the right paddle at x-coordinate 380.
+
+Both paddles inherit from the `Turtle` class through the `Barrier` class.
+
+Next, I initialized the `Ball` object using `the_ball = Ball()` and the `Scoreboard` object using `displayer = Scoreboard()`.
+
+These objects allow the main program to coordinate ball movement, paddle behaviour and score tracking without placing all the game logic inside one file.
+
+## Player Controls
+
+I called `screen.listen()` to activate keyboard input.
+
+Using `screen.onkey()`, I assigned:
+- W to `left_barrier.paddle_up()`.
+- S to `left_barrier.paddle_down()`.
+
+This allows the left player to control the paddle vertically.
+
+## Main Game Loop
+
+I initialized `not_gameover = True` to keep the game running until either player reaches the winning score.
+
+Inside the `while` loop, I first call `time.sleep(0.05)` to introduce a short delay between iterations and control the game's execution speed.
+
+I then initialize `player = None`. This variable acts as a temporary indicator of which player has scored during the current iteration.
+
+### Ball Movement and Collision Detection
+
+I call the following methods in sequence:
+
+1. `the_ball.ball_move()` moves the ball by updating its x and y coordinates using `self.x_move` and `self.y_move`.
+2. `the_ball.rebound_collision()` checks whether the ball has reached the upper or lower vertical boundaries. If it does, the vertical movement direction is reversed by multiplying `self.y_move` by -1.
+3. `the_ball.ball_paddle_collision(left_barrier)` checks whether the ball is close enough to the left paddle and moving towards it.
+4. `the_ball.ball_paddle_collision(right_barrier)` performs the equivalent collision check for the right paddle.
+
+The paddle collision method uses three conditions:
+
+- Paddle position (`paddle.xcor()`) determines whether it is on the left or right side.
+- Ball direction (`self.x_move`) determines whether the ball is moving towards that paddle.
+- Distance (`self.distance(paddle) < 50`) determines whether the ball is sufficiently close to trigger a collision.
+
+When all the relevant conditions are satisfied, the horizontal movement direction is reversed using `self.x_move *= -1`.
+
+### CPU Paddle Movement
+
+I call `right_barrier.cpu_paddle(the_ball)` to allow the right paddle to track the ball's vertical position.
+
+The CPU compares the ball's y-coordinate with its own y-coordinate.
+
+- If the ball is more than 10 units above the paddle's centre, the CPU moves upward.
+- If the ball is more than 10 units below the paddle's centre, the CPU moves downward.
+- Otherwise, the CPU remains stationary.
+
+The CPU's movement speed is selected randomly from `[10, 20, 30, 40, 50]` during initialization and can be randomized again after a point is scored.
+
+## Score Detection
+
+After movement and collision checks, I determine whether the ball has crossed either horizontal boundary.
+
+- If `the_ball.xcor() > 380`, the left player scores, so `player` is assigned `"left"`.
+- If `the_ball.xcor() < -380`, the right player scores, so `player` is assigned `"right"`.
+
+I use `if player:` as a guard condition to ensure that the scoring procedures only execute when a valid player has been identified.
+
+When a player scores, I perform three operations:
+
+1. `displayer.scoretrack(player)` updates the appropriate player's score.
+2. `the_ball.reset_ball()` returns the ball to the centre of the screen and reverses its horizontal direction.
+3. `right_barrier.change_cpu_speed()` randomly selects a new CPU movement speed.
+
+This allows the CPU's speed to change after each scoring event.
+
+## Game Over Condition
+
+I call `displayer.is_gameover()` to determine whether either player's score has reached or exceeded 10.
+
+If the method returns `True`, I check which player has reached the winning score.
+
+- If `displayer.l_score >= 10`, the program prints `"Left player wins."`.
+- If `displayer.r_score >= 10`, the program prints `"Right player wins."`.
+
+I then set `not_gameover = False` to terminate the main game loop.
+
+## Screen Refresh
+
+Finally, I call `screen.update()` at the end of each iteration to refresh the screen manually.
+
+Since automatic screen updates were disabled earlier using `screen.tracer(0)`, this method ensures that the ball, paddles and scoreboard are visually updated during gameplay.
