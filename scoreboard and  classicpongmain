@@ -1,0 +1,46 @@
+# scoreboardpong.py
+
+## Scoreboard Class
+
+I created a `Scoreboard` class that inherits from Python's `Turtle` class. This allows the scoreboard to reuse Turtle's built-in methods for positioning, writing and controlling the turtle cursor.
+
+### Initialization (`__init__`)
+
+When the `Scoreboard` object is initialized, I first hide the turtle cursor using `hideturtle()` and call `penup()` to prevent unwanted drawing.
+
+I then set the text colour to white using `color("white")`.
+
+Next, I initialize `self.l_score` and `self.r_score` to `0`, representing the starting scores for the left and right players.
+
+Finally, I call `display_score()` to display the initial scores.
+
+### Display Score (`display_score()`)
+
+The sole responsibility of `display_score()` is to display the current scores of both players.
+
+I define `ALIGNMENT` as `"center"` and set the font style to `("courier", 20)`.
+
+Before displaying the updated scores, I call `self.clear()` to remove the previous score text and prevent overlapping.
+
+I then position the left player's score at `(-280, 0)` and the right player's score at `(280, 0)`.
+
+Both scores are displayed using the `write()` method with center alignment and the selected font settings.
+
+### Score Tracking (`scoretrack(self, player)`)
+
+The sole responsibility of `scoretrack()` is to identify which player has scored and update the corresponding score.
+
+It receives `player` as a parameter.
+
+- If `player == "left"`, I increment `self.l_score` by 1.
+- If `player == "right"`, I increment `self.r_score` by 1.
+
+After updating the relevant score, I call `display_score()` to refresh the scoreboard.
+
+### Game Over (`is_gameover()`)
+
+The responsibility of `is_gameover()` is to determine whether either player has reached the winning score.
+
+It checks whether `self.l_score` or `self.r_score` is greater than or equal to 10.
+
+If either condition is true, the method returns `True`. Otherwise, it returns `False`.
